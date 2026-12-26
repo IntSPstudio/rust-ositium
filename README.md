@@ -1,6 +1,4 @@
-<img src="src-tauri/icons/icon.png" width="84" height="84" align="right" alt="">
-
-# Ositium Desktop
+<img width="2557" height="1439" alt="home_screen" src="https://github.com/user-attachments/assets/4ade1009-f9c5-4639-ab12-82608bf7c440" />
 
 A Markdown notebook for Windows and Linux. Write offline in a local SQLite library, capture a thought without leaving the page, or connect to an existing 1NT database account.
 
