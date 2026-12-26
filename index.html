@@ -1,0 +1,236 @@
+<!--
+|==============================================================|
+Made by IntSPstudio
+ID: 590003001
+|==============================================================|
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ositium</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-screen="start">
+<header>
+  <button id="home" title="Start">Ositium</button>
+  <button id="connection" hidden></button>
+  <span id="notice" role="status"></span>
+  <button id="theme" title="Switch to dark theme" aria-label="Switch to dark theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg>
+  </button>
+  <button id="capture" title="Quick capture to local Logger" aria-haspopup="dialog">＋QS</button>
+</header>
+<div id="error" role="alert" hidden></div>
+
+<div id="start">
+  <div id="choice">
+    <div class="brand">Ositium</div>
+    <h1>Open a workspace</h1>
+    <div class="choices">
+      <button id="local">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2"/><path d="M16 23v5m-8 0h16"/></svg>
+        <span><strong>Local</strong>Open notebooks on this computer</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <button id="remote" aria-haspopup="dialog">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="10" rx="2"/><rect x="3" y="18" width="26" height="10" rx="2"/><path d="M7 9h3m-3 14h3M15 9h10m-10 14h10"/></svg>
+        <span><strong>Server</strong>Connect to 1ntdb</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+  <div class="studio" aria-hidden="true">
+    <svg viewBox="0 0 256 288" fill-rule="evenodd">
+      <path fill="#0072ff" d="M64 0H256V64H192V96H256V192H160L128 224V288H96V256H64V224H0V192H64V160H0V96H64ZM112 32V64H144V32Z"/>
+      <path fill="#0082ff" d="M64 0h16v96h16v160H64zM176 32h80v32h-64v32h64v96h-96v-32h64v-32h-64V96h16z"/>
+      <path fill="#0061ff" d="M0 96h64v32H0zm96 0h64v32H96zm32 64h32v32l-32 32zM0 192h64v32H0z"/>
+    </svg>
+  </div>
+  <span class="version">Ositium Desktop · 0.1.0</span>
+</div>
+
+<div id="library" class="workspace" hidden>
+  <div class="shelf">
+    <div class="heading">
+      <div><small>Local workspace</small><h1 tabindex="-1">Notebooks</h1></div>
+      <button id="chooseWorkspace" class="plain">Start</button>
+      <button id="refreshBooks" class="plain" hidden>Refresh</button>
+      <button id="serverBook" class="primary" hidden>＋ New notebook</button>
+      <button id="manage" class="plain">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+        Settings
+      </button>
+    </div>
+    <div id="notebooks"></div>
+    <p id="emptyServer" hidden>This account has no active notebooks. Choose New notebook to create one.</p>
+    <div id="noBooks" hidden><h2>No active notebooks</h2><p>Create a notebook or restore one from Settings.</p><button class="primary" id="openSettings">Manage notebooks</button></div>
+  </div>
+</div>
+
+<div id="logger" class="workspace" hidden>
+  <div class="shelf">
+    <div class="heading"><div><small>Local workspace</small><h1 tabindex="-1">Logger</h1></div><span>Newest first</span></div>
+    <p id="noCaptures">Use +QS in the top bar to save your first note.</p>
+    <div id="entries" class="records"></div>
+    <button id="older" class="plain" hidden>Show older notes</button>
+  </div>
+</div>
+
+<div id="preferences" class="workspace" hidden>
+  <div class="shelf">
+    <div class="heading"><div><small>Local workspace</small><h1 tabindex="-1">Settings</h1></div></div>
+    <div class="settings-switch" role="group" aria-label="Settings category">
+      <button id="manageBooks" aria-pressed="true">Notebooks</button>
+      <button id="managePlugins" aria-pressed="false">Plugins</button>
+    </div>
+    <div id="bookSettings">
+    <div class="subheading"><h2>Notebooks</h2><button class="primary" id="newBook">＋ New notebook</button></div>
+    <div id="activeBooks" class="records"></div>
+    <div id="archive" hidden>
+      <h2>Archived notebooks</h2>
+      <p>Archived notebooks keep all their pages. Restore one to show it in your library.</p>
+      <div id="archivedBooks" class="records"></div>
+    </div>
+    <div id="trash" hidden>
+      <h2>Deleted pages</h2>
+      <p>Restore pages to their original notebooks, including any saved photos.</p>
+      <div id="deletedPages" class="records"></div>
+    </div>
+    </div>
+    <div id="pluginSettings" hidden>
+      <h2>Plugins</h2>
+      <div class="records plugin">
+        <div class="plugin-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          <strong>News to Markdown</strong>
+          <label id="newsSwitch" hidden><input id="newsEnabled" type="checkbox"> Enabled</label>
+        </div>
+        <p>Save public articles with their sources, authors and dates. The archive tool appears only in its own notebook.</p>
+        <form id="newsSetup">
+          <label for="newsName">New notebook name</label>
+          <div class="binding-row">
+            <input id="newsName" placeholder="News archive" required maxlength="120" autocomplete="off">
+            <button type="submit" class="primary">Create and enable</button>
+          </div>
+          <small>Choose an unused name. Existing notebooks and pages stay where they are.</small>
+        </form>
+        <div id="newsBinding" hidden>
+          <div class="binding-row">
+            <div class="detail"><small>Linked notebook</small><strong id="newsBookName"></strong></div>
+            <button id="openNewsBook" class="plain">Open notebook →</button>
+          </div>
+          <small id="bindingHint"></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main hidden>
+  <aside><button class="primary" id="create">＋ New page</button><button id="clipNews" hidden>Archive article</button><small>Pages</small><div id="pages"></div></aside>
+  <section>
+    <div class="row">
+      <button id="back">Pages</button><strong id="name"></strong>
+      <button id="readerNews" class="plain" hidden>Archive article</button>
+      <div class="modes" role="group" aria-label="View">
+        <button id="markdown">Markdown</button>
+        <button id="split" title="Write and preview side by side"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>Split</button>
+        <button id="normal">Preview</button>
+      </div>
+      <span id="status" role="status"></span><button id="copy" hidden>Save as copy</button>
+      <button id="reloadPage" hidden>Reload</button>
+      <button id="exportDraft" class="plain" hidden>Save local .md</button>
+      <button class="primary" id="save">Save</button>
+      <button id="settings" title="Page settings" aria-label="Page settings">⚙</button>
+    </div>
+    <div id="tools"></div>
+    <div id="empty" hidden><h2>No pages yet</h2><button class="primary" id="first">＋ New page</button></div>
+    <article>
+      <textarea id="source" placeholder="Start writing…" aria-label="Markdown" spellcheck="true"></textarea>
+      <div id="preview" class="rendered" aria-label="Preview" role="region" tabindex="0" hidden></div>
+    </article>
+  </section>
+</main>
+<footer hidden><span>Local · SQLite</span><span>Ositium 0.1.0</span></footer>
+<dialog id="nameDialog">
+  <form>
+    <strong></strong><input required aria-label="Name">
+    <p id="deleteHint" hidden>Restore this page later in Settings → Notebooks → Deleted pages.</p>
+    <div class="form-actions"><button type="button" id="cancelName">Cancel</button><button type="button" id="deletePage" hidden>Delete page</button><button id="applyName" class="primary">Apply</button></div>
+  </form>
+</dialog>
+<dialog id="quickDialog" aria-labelledby="quickHeading">
+  <form id="quickForm">
+    <div class="news-heading"><h2 id="quickHeading">Quick capture</h2><button type="button" id="closeQuick" aria-label="Close">×</button></div>
+    <label for="quickText">Event or note</label>
+    <textarea id="quickText" required maxlength="10000" rows="5" placeholder="Write a quick note…"></textarea>
+    <p id="quickError" role="alert"></p>
+    <div class="form-actions"><small id="captureTarget">Local · Logger</small><button type="button" id="cancelQuick">Cancel</button><button id="saveQuick" class="primary" title="Ctrl+Enter">Save</button></div>
+  </form>
+</dialog>
+<dialog id="serverDialog" aria-labelledby="serverTitle">
+  <form id="serverForm" autocomplete="off">
+    <div class="news-heading">
+      <h2 id="serverTitle">Connect to 1ntdb</h2>
+      <button type="button" id="closeServer" aria-label="Close">×</button>
+    </div>
+    <p id="serverHint">Use the same address and account as in your browser. Notes and +QS entries will be saved to this server.</p>
+    <fieldset id="serverFields">
+      <div id="savedServers" hidden>
+        <label for="profile">Saved connections</label>
+        <div class="url-row"><select id="profile"></select><button id="forget" type="button" class="plain">Forget</button></div>
+      </div>
+      <label for="address">Server address</label>
+      <input id="address" type="url" required placeholder="https://server.example:8000" spellcheck="false" maxlength="512">
+      <small>Use HTTPS on the network. On this computer you can also use http://127.0.0.1:8000.</small>
+      <div class="connection-test">
+        <label for="timeout">Timeout (s)</label>
+        <input id="timeout" type="number" min="3" max="90" value="15" required>
+        <button id="checkServer" type="button" class="plain">Test connection</button>
+      </div>
+      <label for="username">Username</label>
+      <input id="username" required maxlength="100" spellcheck="false">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="off" required maxlength="256">
+      <label id="rememberLabel"><input type="checkbox" id="remember"> Remember address and timeout on this device</label>
+    </fieldset>
+    <p id="serverStatus" role="status"></p>
+    <div class="form-actions">
+      <button id="signOut" type="button" hidden>Sign out</button>
+      <button id="connect" class="primary">Sign in</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="newsDialog" aria-labelledby="newsHeading">
+  <div class="news-heading">
+    <h2 id="newsHeading">News to Markdown</h2>
+    <button id="closeNews" aria-label="Close">×</button>
+  </div>
+  <p>Review the article and its sources. Available photos are saved with the page or embedded in the Markdown file. Original source links are kept.</p>
+  <form id="newsForm">
+    <label for="articleUrl">Article URL</label>
+    <div class="url-row">
+      <input id="articleUrl" type="url" required maxlength="8192" autocomplete="off" placeholder="https://…" spellcheck="false">
+      <button class="primary" type="submit" id="fetchNews">Fetch article</button>
+    </div>
+  </form>
+  <div id="newsResult" hidden>
+    <div id="newsWarning" hidden></div>
+    <div class="modes" role="group" aria-label="Article view">
+      <button id="showArticle" aria-pressed="true">Preview</button>
+      <button id="editArticle" aria-pressed="false">Edit Markdown</button>
+    </div>
+    <div id="articlePreview" class="rendered" tabindex="0" role="region" aria-label="Article preview"></div>
+    <textarea id="articleText" aria-label="Article Markdown" spellcheck="false" hidden></textarea>
+    <div class="news-actions">
+      <span id="targetBook"></span>
+      <button class="plain" id="addArticle">Add as page</button>
+      <button class="primary" id="exportArticle">Save .md file</button>
+    </div>
+  </div>
+  <div id="newsStatus" role="status"></div>
+</dialog>
+</body></html>
